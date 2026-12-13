@@ -1,0 +1,26 @@
+/* Only the glass islands need Tailwind. Keep Preflight off the rest of the site. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../components/*.tsx";
+@source "../components/liquid-glass/*.tsx";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  :where([data-glass-host], [data-glass-host] *) {
+    border: 0 solid;
+  }
+  :where(button[data-glass-host], [data-glass-host] button, [data-glass-host] input) {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+  }
+  :where([data-glass-host] svg) { display: block; }
+}
+
+@media (forced-colors: active) {
+  [data-glass-host] > canvas { display: none; }
+  [data-glass-host] { outline: 1px solid CanvasText; }
+}

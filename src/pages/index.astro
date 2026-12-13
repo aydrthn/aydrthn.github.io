@@ -1,43 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteSearch from '../components/SiteSearch.astro';
+import { CardButton, ProjectLink } from '../components/GlassButtons';
 import MaterialIcon from '../components/MaterialIcon.astro';
+const links = [
+  { href: '/about/', label: 'ABOUT', title: 'About me' },
+  { href: '/projects/', label: 'PROJECTS', title: 'My projects' },
+  { href: '/experience/', label: 'EXPERIENCE', title: 'My journey' },
+];
 ---
 <BaseLayout>
   <section class="hero" aria-labelledby="hero-title">
     <p class="eyebrow">A PERSONAL SPACE</p>
     <h1 id="hero-title">Hello, I’m <span class="accent">Aydrthn.</span></h1>
-    
     <div class="actions">
-      <a class="button project-cta" data-liquid-glass href="/projects/">Explore projects <span class="cta-icon"><MaterialIcon name="north_east" /></span></a>
+      <ProjectLink client:load />
       <SiteSearch />
     </div>
   </section>
   <section class="home-section" aria-labelledby="explore-title">
     <div class="section-heading"><h2 id="explore-title">Start here</h2></div>
     <div class="card-grid">
-      <a class="navigation-card" data-liquid-glass href="/about/"><span class="card-number">ABOUT</span><h3>About me <MaterialIcon name="north_east" /></h3></a>
-      <a class="navigation-card" data-liquid-glass href="/projects/"><span class="card-number">PROJECTS</span><h3>My projects <MaterialIcon name="north_east" /></h3></a>
-      <a class="navigation-card" data-liquid-glass href="/experience/"><span class="card-number">EXPERIENCE</span><h3>My journey <MaterialIcon name="north_east" /></h3></a>
+      {links.map(({ href, label, title }) => (
+        <CardButton className="navigation-card" href={href} client:load>
+          <span class="card-number">{label}</span>
+          <h3>{title} <MaterialIcon name="north_east" /></h3>
+        </CardButton>
+      ))}
     </div>
   </section>
 </BaseLayout>
-<style>
-  .project-cta {
-    --glass-radius: 16px;
-    height: 48px; flex-shrink: 0; gap: 12px; padding: 0 10px 0 18px;
-    border-radius: var(--glass-radius); font-size: 14px; font-weight: 400;
-    color: var(--accent); white-space: nowrap;
-  }
-  .project-cta::before {
-    content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-    background-color: rgb(63 122 223 / 20%); pointer-events: none;
-  }
-  /* Override the renderer's inline layer so the tint sits above the glass. */
-  .project-cta :global(.liquid-glass-canvas) { z-index: -2 !important; }
-  .project-cta > .cta-icon {
-    display: grid; place-items: center; width: 30px; height: 30px;
-    border-radius: 6px; background: var(--soft);
-  }
-  @media (max-width: 560px) { .project-cta { font-size: 16px; } }
-</style>
