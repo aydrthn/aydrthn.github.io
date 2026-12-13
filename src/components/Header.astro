@@ -14,8 +14,9 @@ const activeHref = links
   })
   .sort((a, b) => b.href.length - a.href.length)[0]?.href ?? links[0].href;
 ---
-<header class:list={['site-header', { 'blog-header': isBlog }]}>
-  <div class="container header-inner">
+<header class="site-header">
+  <div class="header-fade" aria-hidden="true"><span></span><span></span></div>
+  <div class="container header-inner" data-glass-skip>
     <a class="wordmark" href={isBlog ? "/blog/" : "/"} aria-label={`${site.name} ${isBlog ? "Blog" : "Home"}`}>{site.name}<span aria-hidden="true">.</span>{isBlog && <span class="blog-brand">Blog</span>}</a>
     <nav aria-label={isBlog ? "Blog navigation" : "Main navigation"}>
       <NavigationTabs client:load links={links} activeHref={activeHref} path={Astro.url.pathname} />
@@ -23,16 +24,3 @@ const activeHref = links
     <ThemeToggle client:load />
   </div>
 </header>
-<script>
-  const header = document.querySelector<HTMLElement>('.site-header');
-  if (header) {
-    const reportHeaderHeight = () => {
-      document.documentElement.style.setProperty('--header-height', `${Math.ceil(header.getBoundingClientRect().height)}px`);
-    };
-    reportHeaderHeight();
-    if ('ResizeObserver' in window) new ResizeObserver(reportHeaderHeight).observe(header);
-  }
-</script>
-<style>
-  .blog-brand { margin-left: 10px; color: var(--muted); font-size: 14px; font-weight: 400; letter-spacing: 0; }
-</style>
