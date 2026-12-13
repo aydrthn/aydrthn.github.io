@@ -383,7 +383,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
           // within the corner, and the bend keeps the depth it has on a pill.
           bevel: pill ? bevel : Math.min(bevel, (radius / unit) * 1.2),
           band: pill ? undefined : bevel * 0.35,
-          shadow: 0.12 * lerp(0.55, 1, pc),
+          shadow: 0,
           shadowSoftness: 34 * OPTICS * lerp(0.6, 1, pc),
           shadowOffset: 22 * OPTICS * lerp(0.5, 1, pc),
           strength: pc,

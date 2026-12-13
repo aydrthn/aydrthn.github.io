@@ -7,6 +7,7 @@ import gpu from '../assets/projects/gpu.webp';
 import ratings from '../assets/projects/ratings.webp';
 import molecule from '../assets/projects/molecule.webp';
 import board from '../assets/projects/board.webp';
+import website from '../assets/projects/website.webp';
 
 const projects = [
   {
@@ -44,7 +45,7 @@ const projects = [
   {
     title: 'Personal website',
     category: 'PERSONAL WEBSITE',
-    thumbnail: null,
+    thumbnail: website,
     date: 'In progress',
     technologies: 'Astro · TypeScript · CSS',
     url: 'https://github.com/aydrthn/aydrthn.github.io',
@@ -58,23 +59,15 @@ const projects = [
       <article aria-labelledby={`project-${index}`}>
         <CardButton className="project-card" client:visible>
           <div class="project-art" data-card-thumbnail aria-hidden="true">
-            {project.thumbnail ? (
-              <img
-                class="project-illustration"
-                src={project.thumbnail.src}
-                width={project.thumbnail.width}
-                height={project.thumbnail.height}
-                alt=""
-                loading={index === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-              />
-            ) : (
-              <CardButton className="mini-window" trigger=".project-card" client:visible>
-                <div class="mini-dots"><i></i><i></i><i></i></div>
-                <span class="mini-title">aydrthn.</span>
-                <div class="mini-line"></div><div class="mini-line short"></div>
-              </CardButton>
-            )}
+            <img
+              class="project-illustration"
+              src={project.thumbnail.src}
+              width={project.thumbnail.width}
+              height={project.thumbnail.height}
+              alt=""
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
           </div>
           <div class="project-content">
             <div class="project-meta">
@@ -103,7 +96,6 @@ const projects = [
     width: min(272px, 86%);
     height: auto;
     pointer-events: none;
-    filter: drop-shadow(0 12px 10px rgb(10 43 98 / 19%));
     scale: calc(1 + .075 * var(--art-hover, 0) + .04 * var(--art-press, 0));
   }
 </style>

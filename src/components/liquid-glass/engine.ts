@@ -261,6 +261,8 @@ export type GlassView = {
   button?: boolean
   /** With `button`: the element a press must land in, when it is not the glass's host. */
   pressArea?: Element
+  /** Local multiplier for pressed surfaces and button flashes, excluding lens arrivals. */
+  pressLight?: number
   /**
    * `false`: this surface does not take the engine's light around a choice pressed in it (see the
    * rule above GLOW), because it brings that light itself (GlassPopup's lists do) or wants none.
@@ -2183,7 +2185,7 @@ function createEngine(): GlassEngine | null {
     const s = lights.get(v)
     if (!s) return false
     const held = s.press || s.key
-    const target = LIGHT.on && held ? LIGHT.press : 0
+    const target = LIGHT.on && held ? LIGHT.press * (v.pressLight ?? 1) : 0
     if (still) {
       const changed = s.glow.x !== target
       s.glow.x = target
@@ -2235,7 +2237,8 @@ function createEngine(): GlassEngine | null {
     // (A surface takes the wide set of values, whatever its own shape.)
     f.small = choice ? 0 : 1 - smooth(2, 2.4, (on ?? host).offsetWidth / Math.max(f.height, 1))
     const tune = flashTune(f.small, f.brief)
-    f.level = Math.min(Math.max(f.glow.x, 0) + (choice ? tune.select : 1), tune.stack)
+    const scale = brief ? 1 : (v.pressLight ?? 1)
+    f.level = Math.min(Math.max(f.glow.x, 0) + (choice ? tune.select : 1) * scale, tune.stack * scale)
     f.hold = tune.hold
     wake()
     return f
@@ -3141,6 +3144,11 @@ function createEngine(): GlassEngine | null {
       // After the view's own springs: its `grow` is this frame's.
       const pulled = stepPull(v, dt, still)
       const moving = stepped || pulled
+      if (v.dirty && v.visible) {
+        const host = hostOf(v)
+        const light = host ? parseFloat(getComputedStyle(host).getPropertyValue('--glass-press-light')) : NaN
+        v.pressLight = Number.isFinite(light) ? clamp(light) : 1
+      }
       // (Both lights of a press: what a surface takes, and a button's flash.)
       const lit = stepLight(v, dt, still)
       const flashing = stepFlash(v, dt, still)

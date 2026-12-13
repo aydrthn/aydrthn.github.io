@@ -77,7 +77,6 @@ interface CardButtonProps {
   children: ReactNode;
   href?: string;
   className?: string;
-  trigger?: string;
 }
 
 // The shader measures the rim in units of card height. Keep its base width
@@ -147,7 +146,7 @@ function bindThumbnail(host: HTMLElement | null) {
 
 // Use the button's layer directly to tune only the cards' rim. Keep project
 // source links independent and leave the surrounding content selectable.
-export function CardButton({ children, href, className = '', trigger }: CardButtonProps) {
+export function CardButton({ children, href, className = '' }: CardButtonProps) {
   const Host = href ? 'a' : 'div';
   const [optics, setOptics] = useState({ rimWidth: rimWidthPx });
   const bindCard = useCallback((host: HTMLElement | null) => {
@@ -172,7 +171,7 @@ export function CardButton({ children, href, className = '', trigger }: CardButt
       data-glass-host=""
       className={`card-button rounded-[24px] border border-black/10 bg-white/60 text-neutral-900 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 ${className}`}
     >
-      <GlassLayer optics={optics} pull={Boolean(href)} trigger={trigger} />
+      <GlassLayer optics={optics} pull={Boolean(href)} />
       {children}
     </Host>
   );

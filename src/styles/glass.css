@@ -20,6 +20,9 @@
   :where([data-glass-host] svg) { display: block; }
 }
 
+/* Suppress fallback shadows before WebGL starts and when unavailable. */
+[data-glass-host] { box-shadow: none; }
+
 @media (forced-colors: active) {
   [data-glass-host] > canvas { display: none; }
   [data-glass-host] { outline: 1px solid CanvasText; }

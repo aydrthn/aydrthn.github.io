@@ -63,3 +63,10 @@ After making changes:
 - Verify that the site works correctly
 - Run the production build and fix any errors
 - Do not modify unrelated files
+
+## Commits and GitHub Pages
+
+1. Review `git status -sb`, the diff and recent commit subjects. Verify the site and run `npm run build`.
+2. Stage only the requested changes. Check `git diff --cached --check` and use a short English subject such as `feat: update project thumbnails`, `fix: improve search contrast` or `chore: update project guidance`.
+3. When publishing, run `git fetch origin` and check for remote changes. From a feature branch, switch to `main` and run `git merge --ff-only <branch>`. Push with `git push origin main` without force.
+4. Verify that the pushed commit passes **Deploy to GitHub Pages** and check the affected pages on [the live site](https://aydrthn.github.io/). Report the commit, deployment result and any remaining local changes.
