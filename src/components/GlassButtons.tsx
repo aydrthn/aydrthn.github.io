@@ -73,6 +73,23 @@ export function ProjectLink() {
   );
 }
 
+interface ActionButtonProps {
+  href: string;
+  label: string;
+  children: ReactNode;
+}
+
+// Keep the Action Button's press-to-merge droplet on a native navigation link.
+export function ActionButton({ href, label, children }: ActionButtonProps) {
+  return (
+    <a href={href} data-glass-host="" className="action-button">
+      <GlassLayer droplet="apart" />
+      {label}
+      <span aria-hidden="true" data-glass-drop="">{children}</span>
+    </a>
+  );
+}
+
 interface CardButtonProps {
   children: ReactNode;
   href?: string;

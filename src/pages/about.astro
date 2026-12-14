@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import { ActionButton } from '../components/GlassButtons';
 import GitHubIcon from '../components/GitHubIcon.astro';
 ---
 <BaseLayout title="About — Aydrthn">
@@ -10,7 +11,9 @@ import GitHubIcon from '../components/GitHubIcon.astro';
     <div class="prose">
       <p>I go by Aydrthn online. I’m a computer science undergraduate at ShanghaiTech University, with graduation expected in 2027. I also studied computer science at the University of Illinois Urbana-Champaign as an exchange student in 2025–2026.</p>
       <p>My interests lie in AI systems and GPU computing: optimizing kernels, making model inference more efficient, and understanding the runtime and memory systems behind them.</p>
-      <a class="text-link github-link" href="https://github.com/Github-Anderson"><GitHubIcon /> Find me on GitHub</a>
+      <ActionButton href="https://github.com/aydrthn" label="Find me on GitHub" client:visible>
+        <GitHubIcon />
+      </ActionButton>
     </div>
   </section>
   <section class="split-section" aria-labelledby="interests-title">

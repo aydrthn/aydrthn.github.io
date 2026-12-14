@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Badge from '../components/liquid-glass/glass-badge';
 import { CardButton } from '../components/GlassButtons';
 import MaterialIcon from '../components/MaterialIcon.astro';
 import PageIntro from '../components/PageIntro.astro';
@@ -72,7 +73,7 @@ const projects = [
           <div class="project-content">
             <div class="project-meta">
               <span class="eyebrow">{project.category}</span>
-              <span class="pill">{project.date}</span>
+              <Badge label={project.date} client:visible />
             </div>
             <h2 id={`project-${index}`}>{project.title}</h2>
             <div class="project-bottom">
